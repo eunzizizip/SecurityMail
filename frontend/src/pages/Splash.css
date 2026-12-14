@@ -1,0 +1,82 @@
+.splash {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+
+  /* 깊이감 있는 다크 블루 + 빛 번짐 */
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgba(96, 153, 204, 0.35) 0%, transparent 70%),
+    radial-gradient(40% 40% at 85% 90%, rgba(120, 170, 255, 0.15) 0%, transparent 70%),
+    linear-gradient(160deg, #0B1B2E 0%, #12304D 60%, #0A1624 100%);
+}
+
+/* 방패: 은은하게 숨 쉬는 느낌 + 글로우 */
+.splash-shield {
+  position: absolute;
+  width: min(70vmin, 520px);
+  height: min(70vmin, 520px);
+  color: #8CC0F0;
+  opacity: 0.12;
+  filter: drop-shadow(0 0 60px rgba(96, 153, 204, 0.6));
+  animation: shield-float 6s ease-in-out infinite;
+}
+
+/* 로고: 그라데이션 텍스트 + 등장 애니메이션 */
+.splash-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+
+  font-family: "Pretendard", "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: clamp(88px, 15vw, 220px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+
+  background: linear-gradient(180deg, #FFFFFF 0%, #A9CFF2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  text-shadow: 0 8px 40px rgba(96, 153, 204, 0.35);
+  animation: title-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* 안내 문구 */
+.splash-hint {
+  position: absolute;
+  bottom: 48px;
+  margin: 0;
+
+  font-family: "Pretendard", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(200, 225, 250, 0.7);
+
+  animation:
+    title-in 1.1s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    splash-pulse 2s 1.6s ease-in-out infinite;
+}
+
+@keyframes title-in {
+  from { opacity: 0; transform: translateY(16px); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+
+@keyframes shield-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-10px) scale(1.03); }
+}
+
+@keyframes splash-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
